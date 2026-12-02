@@ -424,8 +424,11 @@ set(GCS_CMAKE_PREFIX_PATH ${CMAKE_PREFIX_PATH}
 #
 ExternalProject_Add(google-cloud-cpp
   PREFIX google-cloud-cpp
-  GIT_REPOSITORY "https://github.com/googleapis/google-cloud-cpp.git"
-  GIT_TAG "v2.28.0"
+  # Download the release tarball (14 MB) instead of cloning: the repository's
+  # history is large and the clone often drops mid-transfer in CI.
+  URL "https://github.com/googleapis/google-cloud-cpp/archive/refs/tags/v2.28.0.tar.gz"
+  URL_HASH SHA256=1d51910cb4419f6100d8b9df6bccd33477d09f50e378f12b06dae0f137ed7bc6
+  DOWNLOAD_EXTRACT_TIMESTAMP ON
   SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}/google-cloud-cpp/src/google-cloud-cpp"
   EXCLUDE_FROM_ALL ON
   CMAKE_CACHE_ARGS
